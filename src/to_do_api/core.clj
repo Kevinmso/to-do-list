@@ -39,6 +39,13 @@
         {:status 204 :body nil})
       {:status 404 :body {:erro "Tarefa não encontrada"}})))
 
+(defroutes app-routes
+  (GET    "/tarefas"     req (listar-tarefas req))
+  (GET    "/tarefas/:id" req (buscar-tarefa req))
+  (POST   "/tarefas"     req (criar-tarefa req))
+  (DELETE "/tarefas/:id" req (deletar-tarefa req))
+  (route/not-found {:status 404 :body {:erro "Rota não encontrada"}}))
+
 (defn -main
   "I don't do a whole lot ... yet."
   [& args]
