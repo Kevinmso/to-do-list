@@ -11,7 +11,8 @@
 
 (defn listar-tarefas [_]
   {:status 200
-   :body   (vals @tarefas)})
+   :body   (vals @tarefas)}
+  )
 
 (defn buscar-tarefa [req]
   (let [id (Integer/parseInt (get-in req [:route-params :id]))
@@ -19,8 +20,7 @@
     (if tarefa
       {:status 200 :body tarefa}
       {:status 404 :body {:erro "Tarefa não encontrada"}})
-    )
-  )
+    ))
 
 (defn criar-tarefa [req]
   (let [body (:body req)
@@ -28,6 +28,12 @@
         nova (assoc body :id id :feita false)]
     (swap! tarefas assoc id nova)
     {:status 201 :body nova}
+    ))
+
+(defn deletar-tarefa [req]
+  (let [id (Integer/parseInt (get-in req [:route-params :id]))]
+    (swap! tarefas dissoc id)
+    {:status 204 :body nil}
     ))
 
 (defn -main
