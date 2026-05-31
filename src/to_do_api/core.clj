@@ -46,7 +46,12 @@
   (DELETE "/tarefas/:id" req (deletar-tarefa req))
   (route/not-found {:status 404 :body {:erro "Rota não encontrada"}}))
 
-(defn -main
-  "I don't do a whole lot ... yet."
-  [& args]
-  (println "Hello, World!"))
+(def app
+  (-> app-routes
+      (wrap-json-body {:keywords? true})
+      wrap-json-response
+      wrap-params))
+
+(defn -main [& _]
+  (println "Servidor rodando em http://localhost:3000")
+  (run-jetty app {:port 3000 :join? false}))
