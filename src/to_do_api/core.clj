@@ -13,6 +13,15 @@
   {:status 200
    :body   (vals @tarefas)})
 
+(defn buscar-tarefa [req]
+  (let [id (Integer/parseInt (get-in req [:route-params :id]))
+        tarefa (get @tarefas id)]
+    (if tarefa
+      {:status 200 :body tarefa}
+      {:status 404 :body {:erro "Tarefa não encontrada"}})
+    )
+  )
+
 (defn -main
   "I don't do a whole lot ... yet."
   [& args]
