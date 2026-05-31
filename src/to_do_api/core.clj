@@ -22,6 +22,14 @@
     )
   )
 
+(defn criar-tarefa [req]
+  (let [body (:body req)
+        id (swap! contador inc)
+        nova (assoc body :id id :feita false)]
+    (swap! tarefas assoc id nova)
+    {:status 201 :body nova}
+    ))
+
 (defn -main
   "I don't do a whole lot ... yet."
   [& args]
